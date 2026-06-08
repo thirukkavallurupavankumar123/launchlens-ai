@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: launchlens-api
+    runtime: python
+    region: singapore        # change to: oregon / frankfurt / ohio based on your users
+    plan: free
+    rootDir: .               # this file lives inside backend/
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false           # you will paste value in the Render dashboard
+      - key: MODEL_NAME
+        value: llama-3.3-70b-versatile
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true   # Render auto-generates a secure random string
+      - key: JWT_EXPIRY_HOURS
+        value: "24"
+      - key: MONGODB_URI
+        sync: false           # paste your Atlas connection string
+      - key: DB_NAME
+        value: startup_intelligence
+      - key: ALLOWED_ORIGINS
+        sync: false           # set to your Vercel URL after you deploy frontend
+      - key: PYTHONUNBUFFERED
+        value: "1"

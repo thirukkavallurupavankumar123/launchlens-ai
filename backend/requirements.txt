@@ -1,0 +1,38 @@
+fastapi==0.136.3
+uvicorn[standard]==0.49.0
+python-dotenv==1.2.2
+
+# Pydantic + email validation
+pydantic[email]==2.13.4
+
+# LangChain / LangGraph
+langchain==1.3.4
+langchain-core==1.4.1
+langchain-groq
+langchain-community
+langgraph==1.2.4
+langgraph-checkpoint==4.1.1
+langgraph-prebuilt==1.1.0
+langsmith==0.8.9
+tenacity==9.1.4
+
+# Search tool
+tavily-python
+
+# MongoDB (async)
+motor>=3.3.0
+pymongo>=4.6.0
+certifi
+
+# Auth
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+bcrypt==4.0.1
+
+# Rate limiting
+slowapi>=0.1.9
+
+# HTTP
+httpx>=0.28.1
+requests>=2.34.0
+
